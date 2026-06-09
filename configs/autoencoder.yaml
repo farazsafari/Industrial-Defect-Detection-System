@@ -1,0 +1,19 @@
+experiment:
+  seed: 42
+  output_dir: artifacts
+data:
+  root: data/mvtec
+  category: bottle
+  image_size: 224
+  batch_size: 8
+  num_workers: 0
+  validation_fraction: 0.15
+model:
+  name: autoencoder
+  latent_channels: 256
+  epochs: 20
+  learning_rate: 0.001
+  weight_decay: 0.00001
+threshold:
+  quantile: 0.99
+

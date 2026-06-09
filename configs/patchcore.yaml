@@ -1,0 +1,23 @@
+experiment:
+  seed: 42
+  output_dir: artifacts
+data:
+  root: data/mvtec
+  category: bottle
+  image_size: 224
+  batch_size: 8
+  num_workers: 0
+  validation_fraction: 0.15
+model:
+  name: patchcore
+  backbone: wide_resnet50_2
+  layers: [layer2, layer3]
+  coreset_ratio: 0.01
+  embedding_dim: 384
+  projection_dim: 128
+  max_coreset_candidates: 20000
+  max_memory_patches: 12000
+  neighbors: 1
+  distance_chunk_size: 2048
+threshold:
+  quantile: 0.99

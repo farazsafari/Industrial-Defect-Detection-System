@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Industrial Defect Detection</title>
+  <style>
+    :root { color-scheme: dark; font-family: Inter, system-ui, sans-serif; }
+    body { margin: 0; background: #0d1117; color: #e6edf3; }
+    main { max-width: 900px; margin: 4rem auto; padding: 0 1.5rem; }
+    section { background: #161b22; border: 1px solid #30363d; border-radius: 14px; padding: 1.5rem; }
+    h1 { margin-bottom: .4rem; }
+    .muted { color: #8b949e; }
+    button { background: #238636; color: white; border: 0; border-radius: 7px; padding: .7rem 1rem; cursor: pointer; }
+    input { margin: 1rem 0; }
+    img { width: 100%; max-width: 600px; margin-top: 1rem; border-radius: 8px; }
+    #result { margin-top: 1.25rem; font-weight: 650; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Industrial Defect Detection</h1>
+  <p class="muted">{{ metadata.model }} model trained for the {{ metadata.category }} category.</p>
+  <section>
+    <form id="form">
+      <label for="file">Upload an inspection image</label><br>
+      <input id="file" name="file" type="file" accept="image/*" required><br>
+      <button type="submit">Inspect image</button>
+    </form>
+    <div id="result"></div>
+    <img id="overlay" hidden alt="Defect localization overlay">
+  </section>
+</main>
+<script>
+const form = document.querySelector("#form");
+form.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const result = document.querySelector("#result");
+  result.textContent = "Inspecting...";
+  const response = await fetch("/predict", { method: "POST", body: new FormData(form) });
+  const data = await response.json();
+  if (!response.ok) { result.textContent = data.detail; return; }
+  result.textContent = `${data.is_anomalous ? "ANOMALY" : "NORMAL"} | score ${data.score.toFixed(4)} | threshold ${data.threshold.toFixed(4)}`;
+  const overlay = document.querySelector("#overlay");
+  overlay.src = `data:image/png;base64,${data.overlay_png_base64}`;
+  overlay.hidden = false;
+});
+</script>
+</body>
+</html>
+

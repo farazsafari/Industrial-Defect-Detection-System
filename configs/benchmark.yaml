@@ -1,0 +1,6 @@
+categories: [bottle, cable, tile, transistor]
+models: [patchcore, autoencoder]
+patchcore_config: configs/patchcore.yaml
+autoencoder_config: configs/autoencoder.yaml
+report_dir: reports
+
